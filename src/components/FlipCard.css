@@ -1,0 +1,248 @@
+.flip-card-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 0.5rem;
+}
+
+.flip-card {
+  position: relative;
+  width: 120px;
+  height: 140px;
+  perspective: 400px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow:
+    0 0 15px rgba(0, 255, 255, 0.4),
+    0 0 30px rgba(0, 255, 255, 0.2),
+    inset 0 0 15px rgba(0, 255, 255, 0.05);
+  animation: neon-pulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes neon-pulse {
+  0% {
+    box-shadow:
+      0 0 10px rgba(0, 255, 255, 0.3),
+      0 0 20px rgba(0, 255, 255, 0.15),
+      inset 0 0 10px rgba(0, 255, 255, 0.03);
+  }
+  100% {
+    box-shadow:
+      0 0 20px rgba(0, 255, 255, 0.6),
+      0 0 40px rgba(0, 255, 255, 0.3),
+      0 0 60px rgba(255, 0, 255, 0.15),
+      inset 0 0 20px rgba(0, 255, 255, 0.08);
+  }
+}
+
+/* Top half of the card (static) */
+.flip-card-top,
+.flip-card-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+}
+
+.flip-card-top {
+  top: 0;
+  border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+  border-radius: 10px 10px 0 0;
+  align-items: flex-end;
+}
+
+.flip-card-top span {
+  transform: translateY(50%);
+}
+
+.flip-card-bottom {
+  bottom: 0;
+  background: linear-gradient(180deg, #16213e 0%, #0f3460 100%);
+  border-radius: 0 0 10px 10px;
+  align-items: flex-start;
+}
+
+.flip-card-bottom span {
+  transform: translateY(-50%);
+}
+
+.flip-card-top span,
+.flip-card-bottom span,
+.flip-card-flip-top span,
+.flip-card-flip-bottom span {
+  font-size: 5rem;
+  font-weight: 700;
+  font-family: 'Courier New', 'Consolas', monospace;
+  color: #00ffff;
+  text-shadow:
+    0 0 10px rgba(0, 255, 255, 0.8),
+    0 0 20px rgba(0, 255, 255, 0.5),
+    0 0 40px rgba(0, 255, 255, 0.3);
+  line-height: 1;
+}
+
+/* Animated top flap - folds down */
+.flip-card-flip-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+  border-radius: 10px 10px 0 0;
+  transform-origin: bottom center;
+  z-index: 2;
+  backface-visibility: hidden;
+}
+
+.flip-card-flip-top span {
+  transform: translateY(50%);
+}
+
+/* Animation plays on mount — React remounts via key prop when value changes */
+.flip-card-flip-top {
+  animation: flip-top 0.6s ease-in forwards;
+}
+
+@keyframes flip-top {
+  0% {
+    transform: rotateX(0deg);
+  }
+  100% {
+    transform: rotateX(-90deg);
+  }
+}
+
+/* Animated bottom flap - unfolds to reveal new value */
+.flip-card-flip-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow: hidden;
+  background: linear-gradient(180deg, #16213e 0%, #0f3460 100%);
+  border-radius: 0 0 10px 10px;
+  transform-origin: top center;
+  transform: rotateX(90deg);
+  z-index: 2;
+  backface-visibility: hidden;
+}
+
+.flip-card-flip-bottom span {
+  transform: translateY(-50%);
+}
+
+/* Animation plays on mount — React remounts via key prop when value changes */
+.flip-card-flip-bottom {
+  animation: flip-bottom 0.6s ease-out 0.3s forwards;
+}
+
+@keyframes flip-bottom {
+  0% {
+    transform: rotateX(90deg);
+  }
+  100% {
+    transform: rotateX(0deg);
+  }
+}
+
+/* Label below the card */
+.flip-card-label {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: #ff00ff;
+  text-shadow:
+    0 0 7px rgba(255, 0, 255, 0.8),
+    0 0 15px rgba(255, 0, 255, 0.4);
+}
+
+/* Separator between card groups */
+.flip-separator {
+  display: flex;
+  align-items: center;
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: #00ffff;
+  text-shadow:
+    0 0 10px rgba(0, 255, 255, 0.8),
+    0 0 20px rgba(0, 255, 255, 0.5);
+  margin: 0 0.3rem;
+  padding-bottom: 1.5rem; /* align with card area, not label */
+  animation: separator-pulse 1s ease-in-out infinite;
+}
+
+@keyframes separator-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .flip-card {
+    width: 80px;
+    height: 95px;
+  }
+
+  .flip-card-top span,
+  .flip-card-bottom span,
+  .flip-card-flip-top span,
+  .flip-card-flip-bottom span {
+    font-size: 3.2rem;
+  }
+
+  .flip-card-label {
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+  }
+
+  .flip-separator {
+    font-size: 2.2rem;
+  }
+
+  .flip-card-container {
+    margin: 0 0.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .flip-card {
+    width: 60px;
+    height: 72px;
+  }
+
+  .flip-card-top span,
+  .flip-card-bottom span,
+  .flip-card-flip-top span,
+  .flip-card-flip-bottom span {
+    font-size: 2.4rem;
+  }
+
+  .flip-card-label {
+    font-size: 0.55rem;
+    letter-spacing: 1px;
+  }
+
+  .flip-separator {
+    font-size: 1.6rem;
+  }
+}
